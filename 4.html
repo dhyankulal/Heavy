@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeavyHaul Pro — Vehicle Booking System</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090d13;
+            --surface: #10151e;
+            --surface2: #171d29;
+            --surface3: #1e2535;
+            --border: #242c3a;
+            --border2: #2d3748;
+            --accent: #f0a500;
+            --accent2: #e8431a;
+            --accent3: #3b82f6;
+            --text: #eef0f4;
+            --muted: #64748b;
+            --muted2: #94a3b8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --radius: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(240, 165, 0, .06), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── AUTH ── */
+        .auth-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+        }
+
+        .auth-left {
+            background: linear-gradient(160deg, #0e1420 0%, #0b1118 100%);
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border-right: 1px solid var(--border);
+        }
+
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: -80px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240, 165, 0, .12) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .auth-left::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -60px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(232, 67, 26, .08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .brand-mark {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-wordmark {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 58px;
+            line-height: .95;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .brand-wordmark em {
+            color: var(--accent2);
+            font-style: normal;
+        }
+
+        .brand-tag {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 14px;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-feat {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .feat-ico {
+            width: 42px;
+            height: 42px;
+            background: rgba(240, 165, 0, .08);
+            border: 1px solid rgba(240, 165, 0, .15);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .feat-copy strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .feat-copy span {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .auth-badges {
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .auth-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+        }
+
+        .auth-right {
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 40px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-hed {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 34px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .auth-sub {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .auth-link {
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* ── FORMS ── */
+        .fg {
+            margin-bottom: 16px;
+        }
+
+        .flabel {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .fc {
+            width: 100%;
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 11px 14px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14.5px;
+            transition: border-color .18s, box-shadow .18s;
+            outline: none;
+            appearance: none;
+        }
+
+        .fc:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(240, 165, 0, .1);
+        }
+
+        .fc option {
+            background: var(--surface2);
+        }
+
+        .frow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        textarea.fc {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            padding: 11px 22px;
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all .18s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #d99200;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(240, 165, 0, .25);
+        }
+
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1.5px solid var(--border2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #000;
+        }
+
+        .btn-success:hover {
+            opacity: .85;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            opacity: .85;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted2);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--border2);
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 12.5px;
+            border-radius: 7px;
+        }
+
+        /* ── ALERTS ── */
+        .alert {
+            padding: 11px 15px;
+            border-radius: var(--radius);
+            font-size: 13.5px;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .alert.show {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, .08);
+            border: 1px solid rgba(34, 197, 94, .25);
+            color: #4ade80;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, .08);
+            border: 1px solid rgba(239, 68, 68, .25);
+            color: #f87171;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, .08);
+            border: 1px solid rgba(59, 130, 246, .25);
+            color: #60a5fa;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, .08);
+            border: 1px solid rgba(245, 158, 11, .25);
+            color: #fbbf24;
+        }
+
+        /* ── DASHBOARD ── */
+        .dash {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 252px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sb-logo {
+            padding: 24px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sb-wordmark {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .sb-wordmark em {
+            color: var(--accent2);
+            font-style: normal;
+        }
+
+        .sb-sub {
+            font-size: 10.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .sb-user {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sb-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 17px;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        .sb-uname {
+            font-size: 13.5px;
+            font-weight: 600;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sb-urole {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1px;
+        }
+
+        .sb-nav {
+            flex: 1;
+            padding: 12px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 22px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--muted2);
+            cursor: pointer;
+            transition: all .15s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            background: rgba(240, 165, 0, .06);
+            border-left-color: var(--accent);
+        }
+
+        .nav-ico {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .sb-bottom {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .topbar-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 28px;
+            overflow-y: auto;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 21px;
+            letter-spacing: .8px;
+            margin-bottom: 16px;
+        }
+
+        .card-title-sm {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        /* ── STATS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 70px;
+            height: 70px;
+            border-radius: 0 var(--radius-lg) 0 70px;
+            opacity: .8;
+        }
+
+        .stat-o::before {
+            background: rgba(240, 165, 0, .12);
+        }
+
+        .stat-r::before {
+            background: rgba(232, 67, 26, .12);
+        }
+
+        .stat-g::before {
+            background: rgba(34, 197, 94, .12);
+        }
+
+        .stat-b::before {
+            background: rgba(59, 130, 246, .12);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin: 4px 0 0;
+        }
+
+        .stat-o .stat-val {
+            color: var(--accent);
+        }
+
+        .stat-r .stat-val {
+            color: var(--accent2);
+        }
+
+        .stat-g .stat-val {
+            color: var(--success);
+        }
+
+        .stat-b .stat-val {
+            color: var(--info);
+        }
+
+        /* ── TABLE ── */
+        .tbl-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--surface2);
+        }
+
+        th {
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px 14px;
+            font-size: 13.5px;
+            border-top: 1px solid var(--border);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, .015);
+        }
+
+        td code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--muted2);
+            background: var(--surface2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* ── BADGES ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .bd-pending {
+            background: rgba(245, 158, 11, .12);
+            color: #fbbf24;
+        }
+
+        .bd-accepted {
+            background: rgba(34, 197, 94, .12);
+            color: #4ade80;
+        }
+
+        .bd-declined {
+            background: rgba(239, 68, 68, .12);
+            color: #f87171;
+        }
+
+        .bd-postponed {
+            background: rgba(59, 130, 246, .12);
+            color: #60a5fa;
+        }
+
+        .bd-driver {
+            background: rgba(232, 67, 26, .12);
+            color: #fb6f42;
+        }
+
+        .bd-customer {
+            background: rgba(240, 165, 0, .12);
+            color: #f0a500;
+        }
+
+        .bd-admin {
+            background: rgba(168, 85, 247, .12);
+            color: #c084fc;
+        }
+
+        /* ── BOOKING CARDS ── */
+        .bk-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            transition: border-color .15s;
+        }
+
+        .bk-card:hover {
+            border-color: var(--border2);
+        }
+
+        .bk-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .bk-vehicle {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .bk-datetime {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .bk-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .bk-mi strong {
+            display: block;
+            font-size: 10.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 2px;
+        }
+
+        .bk-mi span {
+            font-size: 13px;
+        }
+
+        .bk-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* ── DRIVER INFO ── */
+        .drv-info-card {
+            background: linear-gradient(135deg, rgba(240, 165, 0, .04), rgba(232, 67, 26, .04));
+            border: 1px solid rgba(240, 165, 0, .18);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 14px;
+        }
+
+        .drv-big-av {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: #000;
+            margin-bottom: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 10.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 3px;
+        }
+
+        .info-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ── STARS ── */
+        .stars {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .star {
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--border2);
+            transition: color .1s;
+            line-height: 1;
+        }
+
+        .star.on,
+        .star:hover {
+            color: var(--accent);
+        }
+
+        /* ── SECTION HEADER ── */
+        .sec-hdr {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .sec-ico {
+            width: 46px;
+            height: 46px;
+            background: rgba(240, 165, 0, .08);
+            border: 1px solid rgba(240, 165, 0, .18);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .sec-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 25px;
+            letter-spacing: .8px;
+        }
+
+        .sec-sub {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        /* ── EMPTY ── */
+        .empty {
+            text-align: center;
+            padding: 56px 20px;
+            color: var(--muted);
+        }
+
+        .empty-ico {
+            font-size: 44px;
+            margin-bottom: 14px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* ── MODAL ── */
+        .modal-ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .78);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-ov.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            width: 90%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* ── NEAREST HERO ── */
+        .nearest-hero {
+            background: linear-gradient(135deg, rgba(240, 165, 0, .06), rgba(232, 67, 26, .04));
+            border: 1px solid rgba(240, 165, 0, .2);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .nearest-date {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 52px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .nearest-time {
+            font-size: 16px;
+            color: var(--muted);
+            margin-top: 4px;
+            margin-bottom: 22px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 18px 0;
+        }
+
+        /* ── VEHICLE DISPLAY ── */
+        .veh-display {
+            background: rgba(240, 165, 0, .04);
+            border: 1px solid rgba(240, 165, 0, .18);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .veh-display-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            text-align: center;
+        }
+
+        .veh-display-item {
+            padding: 8px;
+        }
+
+        .veh-display-item+.veh-display-item {
+            border-left: 1px solid var(--border);
+        }
+
+        .veh-lbl {
+            font-size: 10.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .veh-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: var(--accent);
+        }
+
+        /* ── OVERBOOK ── */
+        .ob-card {
+            background: rgba(239, 68, 68, .04);
+            border: 1px solid rgba(239, 68, 68, .22);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+
+        @media(max-width:900px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            .frow {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        input[type=date],
+        input[type=time] {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ REGISTER ═══════════ -->
+    <div id="page-register" class="page active">
+        <div class="auth-shell">
+            <div class="auth-left">
+                <div class="brand-mark">
+                    <div class="brand-wordmark">Heavy<em>Haul</em><br>Pro</div>
+                    <div class="brand-tag">Industrial Vehicle Booking Platform</div>
+                </div>
+                <div class="brand-features">
+                    <div class="brand-feat">
+                        <div class="feat-ico">🏗️</div>
+                        <div class="feat-copy"><strong>Multi-Vehicle Fleet</strong><span>Cranes, JCBs, Hitachi,
+                                Bulldozers & more</span></div>
+                    </div>
+                    <div class="brand-feat">
+                        <div class="feat-ico">🔐</div>
+                        <div class="feat-copy"><strong>Role-Based Access</strong><span>Separate portals for Driver,
+                                Customer & Admin</span></div>
+                    </div>
+                    <div class="brand-feat">
+                        <div class="feat-ico">📍</div>
+                        <div class="feat-copy"><strong>Smart Scheduling</strong><span>Auto-conflict detection &
+                                postponement</span></div>
+                    </div>
+                    <div class="brand-feat">
+                        <div class="feat-ico">⭐</div>
+                        <div class="feat-copy"><strong>Driver Ratings</strong><span>Review system linked to completed
+                                bookings</span></div>
+                    </div>
+                </div>
+                <div class="auth-badges">
+                    <div class="auth-badge">🚛 Heavy Vehicles</div>
+                    <div class="auth-badge">⚡ Real-time</div>
+                    <div class="auth-badge">🛡️ Secure</div>
+                </div>
+            </div>
+            <div class="auth-right">
+                <div class="auth-card">
+                    <div class="auth-hed">Create Account</div>
+                    <div class="auth-sub">Already registered? <span class="auth-link"
+                            onclick="showPage('page-login')">Sign In here</span></div>
+                    <div id="reg-alert" class="alert"></div>
+                    <div class="fg"><label class="flabel">Full Name</label><input type="text" id="reg-name" class="fc"
+                            placeholder="e.g. Ramesh Kumar"></div>
+                    <div class="fg"><label class="flabel">Email Address</label><input type="email" id="reg-email"
+                            class="fc" placeholder="you@example.com"></div>
+                    <div class="fg"><label class="flabel">Phone Number</label><input type="tel" id="reg-phone"
+                            class="fc" placeholder="+91 98765 43210"></div>
+                    <div class="frow">
+                        <div class="fg"><label class="flabel">Password</label><input type="password" id="reg-password"
+                                class="fc" placeholder="Min 8 characters"></div>
+                        <div class="fg"><label class="flabel">Confirm Password</label><input type="password"
+                                id="reg-confirm" class="fc" placeholder="Repeat password"></div>
+                    </div>
+                    <div class="fg">
+                        <label class="flabel">Register As</label>
+                        <select id="reg-role" class="fc">
+                            <option value="">— Select Your Role —</option>
+                            <option value="customer">Customer (Book Vehicles)</option>
+                            <option value="driver">Driver (Accept Jobs)</option>
+                            <option value="admin">Admin (Manage System)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="handleRegister()">Create Account →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LOGIN ═══════════ -->
+    <div id="page-login" class="page">
+        <div class="auth-shell">
+            <div class="auth-left">
+                <div class="brand-mark">
+                    <div class="brand-wordmark">Heavy<em>Haul</em><br>Pro</div>
+                    <div class="brand-tag">Industrial Vehicle Booking Platform</div>
+                </div>
+                <div class="brand-features">
+                    <div class="brand-feat">
+                        <div class="feat-ico">📋</div>
+                        <div class="feat-copy"><strong>Instant Booking</strong><span>Submit & track requests in real
+                                time</span></div>
+                    </div>
+                    <div class="brand-feat">
+                        <div class="feat-ico">👨‍✈️</div>
+                        <div class="feat-copy"><strong>Verified Drivers</strong><span>Customer details revealed only on
+                                accept</span></div>
+                    </div>
+                    <div class="brand-feat">
+                        <div class="feat-ico">📊</div>
+                        <div class="feat-copy"><strong>Admin Control</strong><span>Full visibility, manual assign &
+                                cancellation</span></div>
+                    </div>
+                </div>
+                <div class="auth-badges">
+                    <div class="auth-badge">3 User Roles</div>
+                    <div class="auth-badge">Auto-Schedule</div>
+                    <div class="auth-badge">Supabase Powered</div>
+                </div>
+            </div>
+            <div class="auth-right">
+                <div class="auth-card">
+                    <div class="auth-hed">Welcome Back</div>
+                    <div class="auth-sub">No account yet? <span class="auth-link"
+                            onclick="showPage('page-register')">Register now</span></div>
+                    <div id="login-alert" class="alert"></div>
+                    <div class="fg"><label class="flabel">Email Address</label><input type="email" id="login-email"
+                            class="fc" placeholder="you@example.com"></div>
+                    <div class="fg"><label class="flabel">Phone Number</label><input type="tel" id="login-phone"
+                            class="fc" placeholder="+91 98765 43210"></div>
+                    <div class="fg"><label class="flabel">Password</label><input type="password" id="login-password"
+                            class="fc" placeholder="Your password"></div>
+                    <button class="btn btn-primary btn-block" onclick="handleLogin()">Sign In →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ CUSTOMER PORTAL ═══════════ -->
+    <div id="page-customer" class="page">
+        <div class="dash">
+            <div class="sidebar">
+                <div class="sb-logo">
+                    <div class="sb-wordmark">Heavy<em>Haul</em></div>
+                    <div class="sb-sub">Customer Portal</div>
+                </div>
+                <div class="sb-user">
+                    <div class="sb-avatar" id="c-av">C</div>
+                    <div>
+                        <div class="sb-uname" id="c-nm">Customer</div>
+                        <div class="sb-urole"><span class="badge bd-customer">Customer</span></div>
+                    </div>
+                </div>
+                <div class="sb-nav">
+                    <div class="nav-item active" onclick="cTab('book')"><span class="nav-ico">📋</span> Book Vehicle
+                    </div>
+                    <div class="nav-item" onclick="cTab('mybk')"><span class="nav-ico">🚛</span> My Bookings</div>
+                    <div class="nav-item" onclick="cTab('drvdet')"><span class="nav-ico">👨‍✈️</span> Driver Details
+                    </div>
+                    <div class="nav-item" onclick="cTab('fb')"><span class="nav-ico">⭐</span> Feedback</div>
+                </div>
+                <div class="sb-bottom"><button class="btn btn-ghost btn-block btn-sm" onclick="logout()">🚪 Sign
+                        Out</button></div>
+            </div>
+            <div class="main">
+                <div class="topbar">
+                    <div class="topbar-title" id="c-tp">Book a Vehicle</div>
+                    <div class="topbar-right"><span class="date-chip" id="c-dc"></span></div>
+                </div>
+                <div class="content">
+                    <!-- BOOK -->
+                    <div id="ct-book" class="tab-panel active">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">📋</div>
+                            <div>
+                                <div class="sec-title">New Booking Request</div>
+                                <div class="sec-sub">Fill in the details to request a heavy vehicle</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div id="bk-alert" class="alert"></div>
+                            <div class="frow">
+                                <div class="fg"><label class="flabel">Vehicle Name</label>
+                                    <select id="b-veh" class="fc">
+                                        <option value="">— Select Vehicle —</option>
+                                        <option>Crane</option>
+                                        <option>JCB</option>
+                                        <option>Hitachi Excavator</option>
+                                        <option>Bulldozer</option>
+                                        <option>Dump Truck</option>
+                                        <option>Forklift</option>
+                                        <option>Concrete Mixer</option>
+                                        <option>Road Roller</option>
+                                        <option>Tower Crane</option>
+                                        <option>Mini Excavator</option>
+                                    </select>
+                                </div>
+                                <div class="fg"><label class="flabel">Number of Vehicles</label><input type="number"
+                                        id="b-cnt" class="fc" min="1" max="20" value="1"></div>
+                            </div>
+                            <div class="frow">
+                                <div class="fg"><label class="flabel">Drive Date</label><input type="date" id="b-date"
+                                        class="fc"></div>
+                                <div class="fg"><label class="flabel">Drive Time</label><input type="time" id="b-time"
+                                        class="fc"></div>
+                            </div>
+                            <div class="fg"><label class="flabel">Pickup Location</label><input type="text"
+                                    id="b-pickup" class="fc" placeholder="Full address of pickup point"></div>
+                            <div class="fg"><label class="flabel">Drop Location</label><input type="text" id="b-drop"
+                                    class="fc" placeholder="Full address of destination"></div>
+                            <button class="btn btn-primary" style="min-width:180px" onclick="submitBooking()">🚀 Submit
+                                Booking</button>
+                        </div>
+                    </div>
+                    <!-- MY BOOKINGS -->
+                    <div id="ct-mybk" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">🚛</div>
+                            <div>
+                                <div class="sec-title">My Bookings</div>
+                                <div class="sec-sub">Track all your booking requests and their status</div>
+                            </div>
+                        </div>
+                        <div id="c-mybk-list"></div>
+                    </div>
+                    <!-- DRIVER DETAILS -->
+                    <div id="ct-drvdet" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">👨‍✈️</div>
+                            <div>
+                                <div class="sec-title">Assigned Drivers</div>
+                                <div class="sec-sub">Driver information is visible only after they accept your booking
+                                </div>
+                            </div>
+                        </div>
+                        <div id="c-drv-list"></div>
+                    </div>
+                    <!-- FEEDBACK -->
+                    <div id="ct-fb" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">⭐</div>
+                            <div>
+                                <div class="sec-title">Rate Your Experience</div>
+                                <div class="sec-sub">Leave feedback for your accepted bookings</div>
+                            </div>
+                        </div>
+                        <div id="c-fb-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ DRIVER PORTAL ═══════════ -->
+    <div id="page-driver" class="page">
+        <div class="dash">
+            <div class="sidebar">
+                <div class="sb-logo">
+                    <div class="sb-wordmark">Heavy<em>Haul</em></div>
+                    <div class="sb-sub">Driver Portal</div>
+                </div>
+                <div class="sb-user">
+                    <div class="sb-avatar" id="d-av">D</div>
+                    <div>
+                        <div class="sb-uname" id="d-nm">Driver</div>
+                        <div class="sb-urole"><span class="badge bd-driver">Driver</span></div>
+                    </div>
+                </div>
+                <div class="sb-nav">
+                    <div class="nav-item active" onclick="dTab('veh')"><span class="nav-ico">🚜</span> Set Vehicle &
+                        Charges</div>
+                    <div class="nav-item" onclick="dTab('bks')"><span class="nav-ico">📋</span> View Bookings</div>
+                    <div class="nav-item" onclick="dTab('near')"><span class="nav-ico">⏰</span> Nearest Booking</div>
+                </div>
+                <div class="sb-bottom"><button class="btn btn-ghost btn-block btn-sm" onclick="logout()">🚪 Sign
+                        Out</button></div>
+            </div>
+            <div class="main">
+                <div class="topbar">
+                    <div class="topbar-title" id="d-tp">Set Vehicle & Charges</div>
+                    <div class="topbar-right"><span class="date-chip" id="d-dc"></span></div>
+                </div>
+                <div class="content">
+                    <!-- VEHICLE -->
+                    <div id="dt-veh" class="tab-panel active">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">🚜</div>
+                            <div>
+                                <div class="sec-title">Set Vehicle & Charges</div>
+                                <div class="sec-sub">Configure your vehicle type and pricing</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div id="veh-alert" class="alert"></div>
+                            <div class="fg"><label class="flabel">Vehicle Type</label>
+                                <select id="d-vtype" class="fc">
+                                    <option value="">— Select Your Vehicle —</option>
+                                    <option>Crane</option>
+                                    <option>JCB</option>
+                                    <option>Hitachi Excavator</option>
+                                    <option>Bulldozer</option>
+                                    <option>Dump Truck</option>
+                                    <option>Forklift</option>
+                                    <option>Concrete Mixer</option>
+                                    <option>Road Roller</option>
+                                    <option>Tower Crane</option>
+                                    <option>Mini Excavator</option>
+                                </select>
+                            </div>
+                            <div class="frow">
+                                <div class="fg"><label class="flabel">Per Hour Charge (₹)</label><input type="number"
+                                        id="d-ph" class="fc" placeholder="e.g. 2000" min="0"></div>
+                                <div class="fg"><label class="flabel">Per Trip Charge (₹)</label><input type="number"
+                                        id="d-pt" class="fc" placeholder="e.g. 8000" min="0"></div>
+                            </div>
+                            <button class="btn btn-primary" style="min-width:160px" onclick="saveVehicle()">💾 Save
+                                Details</button>
+                        </div>
+                        <div id="d-veh-disp"></div>
+                    </div>
+                    <!-- BOOKINGS -->
+                    <div id="dt-bks" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">📋</div>
+                            <div>
+                                <div class="sec-title">Booking Requests</div>
+                                <div class="sec-sub">Accept or decline — full customer details shown after accepting
+                                </div>
+                            </div>
+                        </div>
+                        <div id="d-bks-list"></div>
+                    </div>
+                    <!-- NEAREST -->
+                    <div id="dt-near" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">⏰</div>
+                            <div>
+                                <div class="sec-title">Nearest Booking</div>
+                                <div class="sec-sub">Your next upcoming accepted booking</div>
+                            </div>
+                        </div>
+                        <div id="d-near-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ ADMIN PORTAL ═══════════ -->
+    <div id="page-admin" class="page">
+        <div class="dash">
+            <div class="sidebar">
+                <div class="sb-logo">
+                    <div class="sb-wordmark">Heavy<em>Haul</em></div>
+                    <div class="sb-sub">Admin Dashboard</div>
+                </div>
+                <div class="sb-user">
+                    <div class="sb-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">A</div>
+                    <div>
+                        <div class="sb-uname">Administrator</div>
+                        <div class="sb-urole"><span class="badge bd-admin">Admin</span></div>
+                    </div>
+                </div>
+                <div class="sb-nav">
+                    <div class="nav-item active" onclick="aTab('ov')"><span class="nav-ico">📊</span> Overview</div>
+                    <div class="nav-item" onclick="aTab('bks')"><span class="nav-ico">📋</span> All Bookings</div>
+                    <div class="nav-item" onclick="aTab('drvs')"><span class="nav-ico">🚜</span> Drivers</div>
+                    <div class="nav-item" onclick="aTab('custs')"><span class="nav-ico">👥</span> Customers</div>
+                    <div class="nav-item" onclick="aTab('ob')"><span class="nav-ico">⚠️</span> Overbooking Alerts</div>
+                </div>
+                <div class="sb-bottom"><button class="btn btn-ghost btn-block btn-sm" onclick="logout()">🚪 Sign
+                        Out</button></div>
+            </div>
+            <div class="main">
+                <div class="topbar">
+                    <div class="topbar-title" id="a-tp">Overview Dashboard</div>
+                    <div class="topbar-right"><button class="btn btn-sm btn-ghost" onclick="aRefresh()">🔄
+                            Refresh</button></div>
+                </div>
+                <div class="content">
+                    <!-- OVERVIEW -->
+                    <div id="at-ov" class="tab-panel active">
+                        <div class="stats-grid">
+                            <div class="stat-card stat-o">
+                                <div class="stat-lbl">Total Bookings</div>
+                                <div class="stat-val" id="st-bk">—</div>
+                            </div>
+                            <div class="stat-card stat-r">
+                                <div class="stat-lbl">Total Drivers</div>
+                                <div class="stat-val" id="st-dr">—</div>
+                            </div>
+                            <div class="stat-card stat-g">
+                                <div class="stat-lbl">Total Customers</div>
+                                <div class="stat-val" id="st-cu">—</div>
+                            </div>
+                            <div class="stat-card stat-b">
+                                <div class="stat-lbl">Pending</div>
+                                <div class="stat-val" id="st-pe">—</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Recent Bookings</div>
+                            <div class="tbl-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Customer</th>
+                                            <th>Vehicle</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="a-recent"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ALL BOOKINGS -->
+                    <div id="at-bks" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">📋</div>
+                            <div>
+                                <div class="sec-title">All Bookings</div>
+                                <div class="sec-sub">Manage, assign drivers and cancel bookings</div>
+                            </div>
+                        </div>
+                        <div id="a-all-bks"></div>
+                    </div>
+                    <!-- DRIVERS -->
+                    <div id="at-drvs" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">🚜</div>
+                            <div>
+                                <div class="sec-title">All Drivers</div>
+                                <div class="sec-sub">Registered drivers and their vehicle details</div>
+                            </div>
+                        </div>
+                        <div class="tbl-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Vehicle</th>
+                                        <th>Per Hour</th>
+                                        <th>Per Trip</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="a-drvs-tbl"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- CUSTOMERS -->
+                    <div id="at-custs" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">👥</div>
+                            <div>
+                                <div class="sec-title">All Customers</div>
+                                <div class="sec-sub">Registered customers and booking activity</div>
+                            </div>
+                        </div>
+                        <div class="tbl-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Bookings</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="a-custs-tbl"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- OVERBOOK -->
+                    <div id="at-ob" class="tab-panel">
+                        <div class="sec-hdr">
+                            <div class="sec-ico">⚠️</div>
+                            <div>
+                                <div class="sec-title">Overbooking Alerts</div>
+                                <div class="sec-sub">Drivers assigned more than 2 bookings at same date & time</div>
+                            </div>
+                        </div>
+                        <div id="a-ob-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSIGN MODAL -->
+    <div class="modal-ov" id="assign-modal">
+        <div class="modal">
+            <div class="modal-title">Assign Driver</div>
+            <div class="fg"><label class="flabel">Select Driver</label><select id="assign-drv" class="fc"></select>
+            </div>
+            <input type="hidden" id="assign-bid">
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmAssign()">✅ Assign</button>
+                <button class="btn btn-ghost" onclick="closeModal('assign-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="modal-ov" id="fb-modal">
+        <div class="modal">
+            <div class="modal-title">Leave Feedback</div>
+            <div id="fb-m-alert" class="alert"></div>
+            <div class="fg"><label class="flabel">Your Rating</label>
+                <div class="stars">
+                    <span class="star" onclick="setRating(1)">★</span>
+                    <span class="star" onclick="setRating(2)">★</span>
+                    <span class="star" onclick="setRating(3)">★</span>
+                    <span class="star" onclick="setRating(4)">★</span>
+                    <span class="star" onclick="setRating(5)">★</span>
+                </div>
+            </div>
+            <div class="fg" style="margin-top:10px"><label class="flabel">Comment</label><textarea id="fb-comment"
+                    class="fc" placeholder="Describe your experience..."></textarea></div>
+            <input type="hidden" id="fb-bid">
+            <input type="hidden" id="fb-did">
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="doFeedback()">⭐ Submit</button>
+                <button class="btn btn-ghost" onclick="closeModal('fb-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ════════════════════════════════════════════
+        //  CONFIG — Replace with your Supabase details
+        // ════════════════════════════════════════════
+        const SB_URL = 'https://qwgjarilufbgegrkfsoz.supabase.co';
+        const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3Z2phcmlsdWZiZ2Vncmtmc296Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MjI0MzQsImV4cCI6MjA4NzE5ODQzNH0.8buHTfzMCW2k25mErwHYpsuVHothTKkL9Wh7t2URQ_k';
+        const _APWD = '12345678910'; // admin password (not shown in UI)
+
+        // ════════════════════════════════════════════
+        //  SUPABASE REST WRAPPER
+        // ════════════════════════════════════════════
+        class Q {
+            constructor(t) { this._t = t; this._f = []; this._s = '*'; this._ord = null; this._lim = null; }
+            select(s) { this._s = s; return this; }
+            eq(c, v) { this._f.push(`${c}=eq.${encodeURIComponent(v)}`); return this; }
+            order(c, { ascending = true } = {}) { this._ord = `${c}.${ascending ? 'asc' : 'desc'}`; return this; }
+            limit(n) { this._lim = n; return this; }
+            _qs() { let p = `select=${this._s}`; this._f.forEach(f => p += `&${f}`); if (this._ord) p += `&order=${this._ord}`; if (this._lim) p += `&limit=${this._lim}`; return p; }
+            _hdr(extra = {}) { return { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', ...extra }; }
+            async get(single = false) {
+                try {
+                    const r = await fetch(`${SB_URL}/rest/v1/${this._t}?${this._qs()}`, { headers: this._hdr() });
+                    const d = await r.json(); return { data: single ? (Array.isArray(d) ? d[0] : d) : d, error: r.ok ? null : d };
+                }
+                catch (e) { return { data: null, error: e.message }; }
+            }
+            async insert(rows) {
+                try {
+                    const r = await fetch(`${SB_URL}/rest/v1/${this._t}`, {
+                        method: 'POST',
+                        headers: this._hdr({ 'Prefer': 'return=representation' }), body: JSON.stringify(Array.isArray(rows) ? rows : [rows])
+                    });
+                    const d = await r.json(); return { data: Array.isArray(d) ? d[0] : d, error: r.ok ? null : d };
+                }
+                catch (e) { return { data: null, error: e.message }; }
+            }
+            async update(upd) {
+                const fq = this._f.join('&');
+                try {
+                    const r = await fetch(`${SB_URL}/rest/v1/${this._t}?${fq}`, {
+                        method: 'PATCH',
+                        headers: this._hdr({ 'Prefer': 'return=representation' }), body: JSON.stringify(upd)
+                    });
+                    const d = await r.json(); return { data: d, error: r.ok ? null : d };
+                }
+                catch (e) { return { data: null, error: e.message }; }
+            }
+            async delete() {
+                const fq = this._f.join('&');
+                try {
+                    const r = await fetch(`${SB_URL}/rest/v1/${this._t}?${fq}`, { method: 'DELETE', headers: this._hdr() });
+                    return { error: r.ok ? null : 'Delete failed' };
+                }
+                catch (e) { return { error: e.message }; }
+            }
+        }
+        const db = t => new Q(t);
+
+        // ════════════════════════════════════════════
+        //  STATE & UTILS
+        // ════════════════════════════════════════════
+        let _u = null, _rating = 0;
+
+        function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+        function sa(id, type, msg) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.className = `alert alert-${type} show`;
+            const icons = { success: '✅', danger: '❌', warning: '⚠️', info: 'ℹ️' };
+            el.innerHTML = `<span>${icons[type] || 'ℹ️'}</span><span>${msg}</span>`;
+            if (type !== 'danger') setTimeout(() => el.classList.remove('show'), 5000);
+        }
+        function ha(id) { const el = document.getElementById(id); if (el) el.classList.remove('show'); }
+
+        function fmt(d) { if (!d) return '—'; try { return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); } catch { return d; } }
+        function tdayStr() { return new Date().toISOString().split('T')[0]; }
+        function badge(s) { const m = { pending: 'bd-pending', accepted: 'bd-accepted', declined: 'bd-declined', postponed: 'bd-postponed' }; return `<span class="badge ${m[s] || 'bd-pending'}">${s || 'pending'}</span>`; }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+
+        window.addEventListener('load', () => {
+            const dc = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+            ['c-dc', 'd-dc'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = dc; });
+            const bd = document.getElementById('b-date'); if (bd) bd.min = tdayStr();
+            const saved = localStorage.getItem('hh_s');
+            if (saved) { _u = JSON.parse(saved); _route(); }
+        });
+
+        function _route() {
+            if (_u.role === 'customer') { _initC(); showPage('page-customer'); }
+            else if (_u.role === 'driver') { _initD(); showPage('page-driver'); }
+            else { _initA(); showPage('page-admin'); }
+        }
+        function logout() { _u = null; localStorage.removeItem('hh_s'); showPage('page-login'); }
+
+        // ════════════════════════════════════════════
+        //  REGISTER
+        // ════════════════════════════════════════════
+        async function handleRegister() {
+            const nm = document.getElementById('reg-name').value.trim();
+            const em = document.getElementById('reg-email').value.trim().toLowerCase();
+            const ph = document.getElementById('reg-phone').value.trim();
+            const pw = document.getElementById('reg-password').value;
+            const cf = document.getElementById('reg-confirm').value;
+            const rl = document.getElementById('reg-role').value;
+            ha('reg-alert');
+            if (!nm || !em || !ph || !pw || !cf || !rl) return sa('reg-alert', 'danger', 'All fields are required.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return sa('reg-alert', 'danger', 'Enter a valid email address.');
+            if (pw !== cf) return sa('reg-alert', 'danger', 'Passwords do not match.');
+            if (pw.length < 8) return sa('reg-alert', 'danger', 'Password must be at least 8 characters.');
+            if (rl === 'admin' && pw !== _APWD) return sa('reg-alert', 'danger', 'Incorrect admin credentials. Please contact the system administrator.');
+            const { data: ex } = await db('users').select('id').eq('email', em).get();
+            if (ex && ex.length > 0) return sa('reg-alert', 'danger', 'This email is already registered. Please sign in instead.');
+            const { data, error } = await db('users').insert({ name: nm, email: em, phone: ph, password: pw, role: rl });
+            if (error || !data) return sa('reg-alert', 'danger', 'Registration failed. Please ensure your Supabase database is configured.');
+            if (rl === 'driver') await db('drivers').insert({ user_id: data.id, vehicle_type: '', per_hour_charge: 0, per_trip_charge: 0 });
+            sa('reg-alert', 'success', 'Account created successfully! Redirecting to sign in...');
+            setTimeout(() => showPage('page-login'), 1600);
+        }
+
+        // ════════════════════════════════════════════
+        //  LOGIN
+        // ════════════════════════════════════════════
+        async function handleLogin() {
+            const em = document.getElementById('login-email').value.trim().toLowerCase();
+            const ph = document.getElementById('login-phone').value.trim();
+            const pw = document.getElementById('login-password').value;
+            ha('login-alert');
+            if (!em || !ph || !pw) return sa('login-alert', 'danger', 'All fields are required.');
+            const { data: users } = await db('users').select('*').eq('email', em).eq('phone', ph).eq('password', pw).get();
+            if (!users || users.length === 0) return sa('login-alert', 'danger', 'Invalid credentials. Please check your email, phone and password.');
+            const u = users[0];
+            if (u.role === 'admin' && pw !== _APWD) return sa('login-alert', 'danger', 'Invalid admin credentials.');
+            _u = u; localStorage.setItem('hh_s', JSON.stringify(u)); _route();
+        }
+
+        // ════════════════════════════════════════════
+        //  CUSTOMER
+        // ════════════════════════════════════════════
+        function _initC() {
+            document.getElementById('c-nm').textContent = _u.name;
+            document.getElementById('c-av').textContent = _u.name.charAt(0).toUpperCase();
+        }
+        function cTab(t) {
+            const tl = { book: 'Book a Vehicle', mybk: 'My Bookings', drvdet: 'Assigned Drivers', fb: 'Leave Feedback' };
+            document.getElementById('c-tp').textContent = tl[t];
+            document.querySelectorAll('#page-customer .nav-item').forEach((el, i) => el.classList.toggle('active', ['book', 'mybk', 'drvdet', 'fb'][i] === t));
+            document.querySelectorAll('#page-customer .tab-panel').forEach(el => el.classList.remove('active'));
+            document.getElementById(`ct-${t}`).classList.add('active');
+            if (t === 'mybk') loadMyBk();
+            if (t === 'drvdet') loadDrvDet();
+            if (t === 'fb') loadFbList();
+        }
+
+        async function submitBooking() {
+            const veh = document.getElementById('b-veh').value;
+            const cnt = document.getElementById('b-cnt').value;
+            const dt = document.getElementById('b-date').value;
+            const tm = document.getElementById('b-time').value;
+            const pk = document.getElementById('b-pickup').value.trim();
+            const dp = document.getElementById('b-drop').value.trim();
+            ha('bk-alert');
+            if (!veh || !cnt || !dt || !tm || !pk || !dp) return sa('bk-alert', 'danger', 'Please fill in all fields.');
+            if (dt < tdayStr()) return sa('bk-alert', 'danger', 'Drive date cannot be in the past.');
+
+            const { data: drvs } = await db('drivers').select('*').eq('vehicle_type', veh).get();
+            let asgDrv = null, postponed = false, ppDate = null;
+            if (drvs && drvs.length > 0) {
+                for (const drv of drvs) {
+                    const { data: cx } = await db('bookings').select('id,status').eq('driver_id', drv.user_id).eq('date', dt).eq('time', tm).get();
+                    if ((cx || []).filter(b => ['pending', 'accepted'].includes(b.status)).length < 2) { asgDrv = drv.user_id; break; }
+                }
+                if (!asgDrv) {
+                    postponed = true;
+                    const nx = new Date(dt); nx.setDate(nx.getDate() + 1); ppDate = nx.toISOString().split('T')[0];
+                    for (const drv of drvs) {
+                        const { data: cx } = await db('bookings').select('id,status').eq('driver_id', drv.user_id).eq('date', ppDate).eq('time', tm).get();
+                        if ((cx || []).filter(b => ['pending', 'accepted'].includes(b.status)).length < 2) { asgDrv = drv.user_id; break; }
+                    }
+                }
+            }
+            const { data, error } = await db('bookings').insert({
+                customer_id: _u.id, driver_id: asgDrv, vehicle_name: veh, number_of_vehicles: parseInt(cnt),
+                date: dt, time: tm, pickup_location: pk, drop_location: dp,
+                status: postponed ? 'postponed' : 'pending', postponed_date: ppDate
+            });
+            if (error || !data) return sa('bk-alert', 'danger', 'Booking failed. Please check your Supabase configuration.');
+            if (postponed) sa('bk-alert', 'warning', `All drivers fully booked at that slot. Booking auto-postponed to ${fmt(ppDate)}.`);
+            else if (asgDrv) sa('bk-alert', 'success', 'Booking submitted! A driver has been assigned and will respond shortly.');
+            else sa('bk-alert', 'info', 'Booking submitted! An admin will assign a driver to your request.');
+            ['b-veh', 'b-pickup', 'b-drop'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('b-cnt').value = 1;
+            document.getElementById('b-date').value = '';
+            document.getElementById('b-time').value = '';
+        }
+
+        async function loadMyBk() {
+            const { data: bks } = await db('bookings').select('*').eq('customer_id', _u.id).order('date', { ascending: false }).get();
+            const el = document.getElementById('c-mybk-list');
+            if (!bks || bks.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">📋</div><p>No bookings yet. Use the Book Vehicle tab to get started.</p></div>`; return; }
+            el.innerHTML = bks.map(b => `<div class="bk-card">
+    <div class="bk-header">
+      <div><div class="bk-vehicle">${b.vehicle_name} <span style="color:var(--muted);font-weight:400">× ${b.number_of_vehicles}</span></div>
+      <div class="bk-datetime">📅 ${fmt(b.date)} &nbsp;⏰ ${b.time || '—'}</div></div>
+      <div style="text-align:right">${badge(b.status)}${b.postponed_date ? `<div style="font-size:11px;color:var(--info);margin-top:5px">→ Postponed: ${fmt(b.postponed_date)}</div>` : ''}</div>
+    </div>
+    <div class="bk-meta">
+      <div class="bk-mi"><strong>📍 Pickup</strong><span>${b.pickup_location}</span></div>
+      <div class="bk-mi"><strong>🎯 Drop</strong><span>${b.drop_location}</span></div>
+    </div>
+  </div>`).join('');
+        }
+
+        async function loadDrvDet() {
+            const { data: bks } = await db('bookings').select('*').eq('customer_id', _u.id).eq('status', 'accepted').get();
+            const el = document.getElementById('c-drv-list');
+            if (!bks || bks.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">👨‍✈️</div><p>No accepted bookings yet. Driver info appears here once they accept your request.</p></div>`; return; }
+            const cards = await Promise.all(bks.map(async b => {
+                const { data: du } = await db('users').select('*').eq('id', b.driver_id).get(true);
+                const { data: di } = await db('drivers').select('*').eq('user_id', b.driver_id).get(true);
+                return `<div class="drv-info-card"><div class="drv-big-av">${(du?.name || 'D').charAt(0)}</div>
+      <div class="info-grid">
+        <div class="info-item"><strong>Driver Name</strong><span>${du?.name || '—'}</span></div>
+        <div class="info-item"><strong>Phone</strong><span>${du?.phone || '—'}</span></div>
+        <div class="info-item"><strong>Vehicle</strong><span>${b.vehicle_name}</span></div>
+        <div class="info-item"><strong>Charges</strong><span>₹${di?.per_hour_charge || 0}/hr &nbsp;|&nbsp; ₹${di?.per_trip_charge || 0}/trip</span></div>
+        <div class="info-item"><strong>Date</strong><span>${fmt(b.date)}</span></div>
+        <div class="info-item"><strong>Time</strong><span>${b.time || '—'}</span></div>
+      </div></div>`;
+            }));
+            el.innerHTML = cards.join('');
+        }
+
+        async function loadFbList() {
+            const { data: bks } = await db('bookings').select('*').eq('customer_id', _u.id).eq('status', 'accepted').get();
+            const { data: fbs } = await db('feedback').select('booking_id').eq('customer_id', _u.id).get();
+            const done = new Set((fbs || []).map(f => f.booking_id));
+            const el = document.getElementById('c-fb-list');
+            if (!bks || bks.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">⭐</div><p>No completed bookings to review yet.</p></div>`; return; }
+            el.innerHTML = bks.map(b => `<div class="bk-card">
+    <div class="bk-header">
+      <div><div class="bk-vehicle">${b.vehicle_name}</div>
+      <div class="bk-datetime">${fmt(b.date)} &nbsp;·&nbsp; ${b.pickup_location} → ${b.drop_location}</div></div>
+      ${done.has(b.id) ? `<span class="badge bd-accepted">Reviewed ✓</span>` : `<button class="btn btn-primary btn-sm" onclick="openFbM('${b.id}','${b.driver_id}')">⭐ Rate Driver</button>`}
+    </div></div>`).join('');
+        }
+
+        function openFbM(bid, did) {
+            _rating = 0;
+            document.getElementById('fb-bid').value = bid;
+            document.getElementById('fb-did').value = did;
+            document.getElementById('fb-comment').value = '';
+            document.querySelectorAll('.star').forEach(s => s.classList.remove('on'));
+            ha('fb-m-alert'); openModal('fb-modal');
+        }
+        function setRating(n) { _rating = n; document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('on', i < n)); }
+        async function doFeedback() {
+            const comment = document.getElementById('fb-comment').value.trim();
+            if (!_rating) return sa('fb-m-alert', 'danger', 'Please select a star rating.');
+            if (!comment) return sa('fb-m-alert', 'danger', 'Please write a comment.');
+            const { error } = await db('feedback').insert({
+                booking_id: document.getElementById('fb-bid').value,
+                customer_id: _u.id, driver_id: document.getElementById('fb-did').value,
+                rating: _rating, comment
+            });
+            if (error) return sa('fb-m-alert', 'danger', 'Could not submit feedback.');
+            sa('fb-m-alert', 'success', 'Feedback submitted!');
+            setTimeout(() => { closeModal('fb-modal'); loadFbList(); }, 1200);
+        }
+
+        // ════════════════════════════════════════════
+        //  DRIVER
+        // ════════════════════════════════════════════
+        function _initD() {
+            document.getElementById('d-nm').textContent = _u.name;
+            document.getElementById('d-av').textContent = _u.name.charAt(0).toUpperCase();
+            loadVehDisp();
+        }
+        function dTab(t) {
+            const tl = { veh: 'Set Vehicle & Charges', bks: 'Booking Requests', near: 'Nearest Booking' };
+            document.getElementById('d-tp').textContent = tl[t];
+            document.querySelectorAll('#page-driver .nav-item').forEach((el, i) => el.classList.toggle('active', ['veh', 'bks', 'near'][i] === t));
+            document.querySelectorAll('#page-driver .tab-panel').forEach(el => el.classList.remove('active'));
+            document.getElementById(`dt-${t}`).classList.add('active');
+            if (t === 'bks') loadDrvBks();
+            if (t === 'near') loadNearest();
+        }
+
+        async function loadVehDisp() {
+            const { data: di } = await db('drivers').select('*').eq('user_id', _u.id).get(true);
+            const el = document.getElementById('d-veh-disp');
+            if (di && di.vehicle_type) {
+                document.getElementById('d-vtype').value = di.vehicle_type;
+                document.getElementById('d-ph').value = di.per_hour_charge || '';
+                document.getElementById('d-pt').value = di.per_trip_charge || '';
+                el.innerHTML = `<div class="veh-display"><div class="card-title-sm">Current Configuration</div>
+      <div class="veh-display-grid">
+        <div class="veh-display-item"><div class="veh-lbl">Vehicle</div><div class="veh-val" style="font-size:18px">${di.vehicle_type}</div></div>
+        <div class="veh-display-item"><div class="veh-lbl">Per Hour</div><div class="veh-val">₹${di.per_hour_charge || 0}</div></div>
+        <div class="veh-display-item"><div class="veh-lbl">Per Trip</div><div class="veh-val">₹${di.per_trip_charge || 0}</div></div>
+      </div></div>`;
+            } else { el.innerHTML = ''; }
+        }
+
+        async function saveVehicle() {
+            const vt = document.getElementById('d-vtype').value;
+            const ph = document.getElementById('d-ph').value;
+            const pt = document.getElementById('d-pt').value;
+            ha('veh-alert');
+            if (!vt) return sa('veh-alert', 'danger', 'Please select a vehicle type.');
+            if (!ph && !pt) return sa('veh-alert', 'danger', 'Enter at least one charge (per hour or per trip).');
+            const { data: ex } = await db('drivers').select('id').eq('user_id', _u.id).get();
+            const payload = { vehicle_type: vt, per_hour_charge: parseFloat(ph) || 0, per_trip_charge: parseFloat(pt) || 0 };
+            const { error } = ex && ex.length > 0
+                ? await db('drivers').eq('user_id', _u.id).update(payload)
+                : await db('drivers').insert({ user_id: _u.id, ...payload });
+            if (error) return sa('veh-alert', 'danger', 'Save failed. Check your Supabase connection.');
+            sa('veh-alert', 'success', 'Vehicle details saved successfully!');
+            loadVehDisp();
+        }
+
+        async function loadDrvBks() {
+            const { data: bks } = await db('bookings').select('*').eq('driver_id', _u.id).order('date', { ascending: true }).get();
+            const { data: di } = await db('drivers').select('*').eq('user_id', _u.id).get(true);
+            const el = document.getElementById('d-bks-list');
+            if (!bks || bks.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">📋</div><p>No bookings assigned to you yet.</p></div>`; return; }
+            const cards = await Promise.all(bks.map(async b => {
+                let cust = '';
+                if (b.status === 'accepted') {
+                    const { data: cu } = await db('users').select('name,phone').eq('id', b.customer_id).get(true);
+                    cust = `<div style="background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:var(--radius);padding:12px;margin-top:12px">
+        <div style="font-size:10.5px;font-weight:700;color:var(--success);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">✅ Customer Details (Accepted)</div>
+        <div class="bk-meta">
+          <div class="bk-mi"><strong>Name</strong><span>${cu?.name || '—'}</span></div>
+          <div class="bk-mi"><strong>Phone</strong><span>${cu?.phone || '—'}</span></div>
+          <div class="bk-mi"><strong>Pickup</strong><span>${b.pickup_location}</span></div>
+          <div class="bk-mi"><strong>Drop</strong><span>${b.drop_location}</span></div>
+        </div></div>`;
+                }
+                const btns = b.status === 'pending' ? `<button class="btn btn-success btn-sm" onclick="drvResp('${b.id}','accepted')">✅ Accept</button>
+      <button class="btn btn-danger btn-sm" onclick="drvResp('${b.id}','declined')">❌ Decline</button>` : '';
+                return `<div class="bk-card">
+      <div class="bk-header">
+        <div><div class="bk-vehicle">${b.vehicle_name} <span style="color:var(--muted);font-weight:400">× ${b.number_of_vehicles}</span></div>
+        <div class="bk-datetime">📅 ${fmt(b.date)} &nbsp;⏰ ${b.time || '—'}</div></div>
+        <div style="text-align:right">${badge(b.status)}<div style="color:var(--accent);font-size:12px;margin-top:5px">₹${di?.per_hour_charge || 0}/hr</div></div>
+      </div>
+      ${b.status === 'pending' ? `<div class="bk-meta"><div class="bk-mi"><strong>📍 Pickup</strong><span>${b.pickup_location}</span></div><div class="bk-mi"><strong>🎯 Drop</strong><span>${b.drop_location}</span></div></div>` : ''}
+      ${cust}
+      ${btns ? `<div class="bk-actions">${btns}</div>` : ''}
+    </div>`;
+            }));
+            el.innerHTML = cards.join('');
+        }
+
+        async function drvResp(bid, status) {
+            if (status === 'accepted') {
+                const { data: bk } = await db('bookings').select('*').eq('id', bid).get(true);
+                if (bk) {
+                    const { data: same } = await db('bookings').select('id,status').eq('driver_id', _u.id).eq('date', bk.date).eq('time', bk.time).get();
+                    const cnt = (same || []).filter(b => b.status === 'accepted' && b.id !== bid).length;
+                    if (cnt >= 2) {
+                        const nx = new Date(bk.date); nx.setDate(nx.getDate() + 1);
+                        const pp = nx.toISOString().split('T')[0];
+                        await db('bookings').eq('id', bid).update({ status: 'postponed', postponed_date: pp });
+                        alert(`You already have 2 bookings at this time slot. This booking has been automatically postponed to ${fmt(pp)}.`);
+                        loadDrvBks(); return;
+                    }
+                }
+            }
+            await db('bookings').eq('id', bid).update({ status });
+            loadDrvBks();
+        }
+
+        async function loadNearest() {
+            const { data: bks } = await db('bookings').select('*').eq('driver_id', _u.id).eq('status', 'accepted').order('date', { ascending: true }).get();
+            const el = document.getElementById('d-near-content');
+            const up = (bks || []).filter(b => b.date >= tdayStr());
+            if (up.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">⏰</div><p>No upcoming accepted bookings.</p></div>`; return; }
+            const b = up[0];
+            const { data: cu } = await db('users').select('name,phone').eq('id', b.customer_id).get(true);
+            el.innerHTML = `<div class="nearest-hero">
+    <div class="nearest-date">${fmt(b.date)}</div>
+    <div class="nearest-time">⏰ ${b.time || '—'} &nbsp;·&nbsp; ${badge('accepted')}</div>
+    <div class="divider"></div>
+    <div class="info-grid">
+      <div class="info-item"><strong>Vehicle</strong><span>${b.vehicle_name} × ${b.number_of_vehicles}</span></div>
+      <div class="info-item"><strong>Customer</strong><span>${cu?.name || '—'}</span></div>
+      <div class="info-item"><strong>Phone</strong><span>${cu?.phone || '—'}</span></div>
+      <div class="info-item"><strong>Pickup</strong><span>${b.pickup_location}</span></div>
+      <div class="info-item"><strong>Drop</strong><span>${b.drop_location}</span></div>
+    </div></div>`;
+        }
+
+        // ════════════════════════════════════════════
+        //  ADMIN
+        // ════════════════════════════════════════════
+        function _initA() { aRefresh(); }
+        function aTab(t) {
+            const tl = { ov: 'Overview Dashboard', bks: 'All Bookings', drvs: 'All Drivers', custs: 'All Customers', ob: 'Overbooking Alerts' };
+            document.getElementById('a-tp').textContent = tl[t];
+            document.querySelectorAll('#page-admin .nav-item').forEach((el, i) => el.classList.toggle('active', ['ov', 'bks', 'drvs', 'custs', 'ob'][i] === t));
+            document.querySelectorAll('#page-admin .tab-panel').forEach(el => el.classList.remove('active'));
+            document.getElementById(`at-${t}`).classList.add('active');
+            if (t === 'bks') loadABks();
+            if (t === 'drvs') loadADrvs();
+            if (t === 'custs') loadACusts();
+            if (t === 'ob') loadOB();
+        }
+
+        async function aRefresh() {
+            const [{ data: bks }, { data: drvs }, { data: custs }] = await Promise.all([
+                db('bookings').select('id,status').get(),
+                db('users').select('id').eq('role', 'driver').get(),
+                db('users').select('id').eq('role', 'customer').get()
+            ]);
+            const all = bks || [];
+            document.getElementById('st-bk').textContent = all.length;
+            document.getElementById('st-dr').textContent = (drvs || []).length;
+            document.getElementById('st-cu').textContent = (custs || []).length;
+            document.getElementById('st-pe').textContent = all.filter(b => b.status === 'pending').length;
+            const { data: rec } = await db('bookings').select('*').order('id', { ascending: false }).limit(8).get();
+            const ids = [...new Set((rec || []).map(b => b.customer_id))];
+            const nm = {};
+            await Promise.all(ids.map(async id => { const { data } = await db('users').select('name').eq('id', id).get(true); nm[id] = data?.name || '—'; }));
+            document.getElementById('a-recent').innerHTML = (rec || []).map(b => `<tr>
+    <td><code>${String(b.id).slice(0, 8)}</code></td>
+    <td>${nm[b.customer_id] || '—'}</td><td>${b.vehicle_name}</td>
+    <td>${fmt(b.date)}</td><td>${b.time || '—'}</td><td>${badge(b.status)}</td>
+  </tr>`).join('');
+        }
+
+        async function loadABks() {
+            const { data: bks } = await db('bookings').select('*').order('date', { ascending: false }).get();
+            const { data: dU } = await db('users').select('id,name').eq('role', 'driver').get();
+            const { data: cU } = await db('users').select('id,name').eq('role', 'customer').get();
+            const cm = {}, dm = {};
+            (cU || []).forEach(u => cm[u.id] = u.name);
+            (dU || []).forEach(u => dm[u.id] = u.name);
+            const el = document.getElementById('a-all-bks');
+            if (!bks || bks.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">📋</div><p>No bookings found.</p></div>`; return; }
+            el.innerHTML = bks.map(b => `<div class="bk-card">
+    <div class="bk-header">
+      <div><div class="bk-vehicle">${b.vehicle_name} × ${b.number_of_vehicles}</div>
+      <div class="bk-datetime">Customer: ${cm[b.customer_id] || '—'} &nbsp;|&nbsp; Driver: ${b.driver_id ? dm[b.driver_id] || '—' : '⚠️ Unassigned'}</div></div>
+      ${badge(b.status)}
+    </div>
+    <div class="bk-meta">
+      <div class="bk-mi"><strong>📅 Date & Time</strong><span>${fmt(b.date)} · ${b.time || '—'}</span></div>
+      <div class="bk-mi"><strong>📍 Pickup</strong><span>${b.pickup_location}</span></div>
+      <div class="bk-mi"><strong>🎯 Drop</strong><span>${b.drop_location}</span></div>
+      ${b.postponed_date ? `<div class="bk-mi"><strong>⏩ Postponed</strong><span>${fmt(b.postponed_date)}</span></div>` : ''}
+    </div>
+    <div class="bk-actions">
+      <button class="btn btn-secondary btn-sm" onclick="openAssign('${b.id}')">👤 Assign Driver</button>
+      <button class="btn btn-danger btn-sm" onclick="cancelBk('${b.id}')">❌ Cancel</button>
+    </div>
+  </div>`).join('');
+        }
+
+        async function openAssign(bid) {
+            const { data: drvs } = await db('users').select('id,name').eq('role', 'driver').get();
+            document.getElementById('assign-bid').value = bid;
+            document.getElementById('assign-drv').innerHTML = (drvs || []).map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+            openModal('assign-modal');
+        }
+        async function confirmAssign() {
+            const bid = document.getElementById('assign-bid').value;
+            const did = document.getElementById('assign-drv').value;
+            const { error } = await db('bookings').eq('id', bid).update({ driver_id: did, status: 'pending' });
+            if (error) { alert('Failed to assign driver.'); return; }
+            closeModal('assign-modal'); loadABks();
+        }
+        async function cancelBk(bid) {
+            if (!confirm('Cancel this booking?')) return;
+            await db('bookings').eq('id', bid).update({ status: 'declined' });
+            loadABks();
+        }
+
+        async function loadADrvs() {
+            const { data: drvs } = await db('users').select('*').eq('role', 'driver').get();
+            const { data: det } = await db('drivers').select('*').get();
+            const dm = {}; (det || []).forEach(d => dm[d.user_id] = d);
+            document.getElementById('a-drvs-tbl').innerHTML = (drvs || []).map(d => {
+                const i = dm[d.id] || {};
+                return `<tr><td><strong>${d.name}</strong></td><td>${d.email}</td><td>${d.phone}</td>
+      <td>${i.vehicle_type || '<span style="color:var(--muted)">Not set</span>'}</td>
+      <td>${i.per_hour_charge ? '₹' + i.per_hour_charge : '—'}</td>
+      <td>${i.per_trip_charge ? '₹' + i.per_trip_charge : '—'}</td></tr>`;
+            }).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">No drivers registered yet</td></tr>`;
+        }
+
+        async function loadACusts() {
+            const { data: custs } = await db('users').select('*').eq('role', 'customer').get();
+            const { data: bks } = await db('bookings').select('customer_id').get();
+            const cnt = {}; (bks || []).forEach(b => cnt[b.customer_id] = (cnt[b.customer_id] || 0) + 1);
+            document.getElementById('a-custs-tbl').innerHTML = (custs || []).map(c => `<tr>
+    <td><strong>${c.name}</strong></td><td>${c.email}</td><td>${c.phone}</td>
+    <td><span class="badge bd-customer">${cnt[c.id] || 0} booking${(cnt[c.id] || 0) !== 1 ? 's' : ''}</span></td>
+  </tr>`).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px">No customers registered yet</td></tr>`;
+        }
+
+        async function loadOB() {
+            const { data: bks } = await db('bookings').select('*').order('date', { ascending: true }).get();
+            const el = document.getElementById('a-ob-content');
+            if (!bks) { el.innerHTML = '<p style="color:var(--muted)">Failed to load.</p>'; return; }
+            const grp = {};
+            bks.filter(b => ['pending', 'accepted'].includes(b.status) && b.driver_id).forEach(b => {
+                const k = `${b.driver_id}|${b.date}|${b.time}`;
+                if (!grp[k]) grp[k] = []; grp[k].push(b);
+            });
+            const over = Object.entries(grp).filter(([, v]) => v.length > 2);
+            if (over.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-ico">✅</div><p>No overbooking detected. All driver schedules are within limits.</p></div>`; return; }
+            const { data: dU } = await db('users').select('id,name').eq('role', 'driver').get();
+            const dm = {}; (dU || []).forEach(d => dm[d.id] = d.name);
+            el.innerHTML = over.map(([key, blist]) => {
+                const [did, date, time] = key.split('|');
+                return `<div class="ob-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <span style="font-size:22px">⚠️</span>
+        <div><div style="font-weight:700;color:var(--danger)">Overbooking: ${dm[did] || 'Unknown Driver'}</div>
+        <div style="color:var(--muted);font-size:12.5px">${fmt(date)} at ${time || '—'} — ${blist.length} bookings (max 2)</div></div>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Booking ID</th><th>Vehicle</th><th>Qty</th><th>Status</th></tr></thead>
+        <tbody>${blist.map(b => `<tr><td><code>${String(b.id).slice(0, 8)}</code></td><td>${b.vehicle_name}</td><td>${b.number_of_vehicles}</td><td>${badge(b.status)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+            }).join('');
+        }
+    </script>
+</body>
+
+</html>
